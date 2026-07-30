@@ -1,0 +1,33 @@
+{
+  "name": "observatory",
+  "version": "1.0.0",
+  "description": "Observatory — automated health monitoring for Adobe Target activities. Loads live pages headlessly, intercepts at.js and alloy.js delivery, and verifies that each activity's selectors still render, distinguishing 'didn't deliver' from 'selectors broken'.",
+  "main": "email.js",
+  "scripts": {
+    "start": "node email.js",
+    "test": "node tests/selectorExtractor.test.js && node tests/deliveryResponseParser.test.js && node tests/validationStatus.test.js && node tests/qaUrl.test.js && node tests/database.test.js && node tests/encryption.test.js && node tests/scheduling.test.js && node conflictDetector.test.js && node selectorSuggester.test.js"
+  },
+  "keywords": [
+    "adobe-target",
+    "monitoring",
+    "puppeteer",
+    "personalization",
+    "at.js",
+    "alloy.js",
+    "web-sdk"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@sendgrid/mail": "^8.1.6",
+    "better-sqlite3": "^12.9.0",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "node-cron": "^4.2.1",
+    "node-fetch": "^3.3.2",
+    "pdfkit": "^0.18.0",
+    "puppeteer": "^24.42.0"
+  }
+}

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Secrets & credentials — NEVER commit
+.env
+.env.local
+*.pem
+*.key
+twilio_2FA_recovery_code.txt
+
+# Runtime data & state
+observatory.sqlite
+observatory.sqlite-journal
+observatory.sqlite-wal
+observatory.sqlite-shm
+*.sqlite
+screenshots/
+
+# Stale duplicates / local artifacts
+files/
+files.zip
+HANDOFF (1).md
+Observatory*.html
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/
+.idea/

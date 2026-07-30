@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Target Activity Observatory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0e0f13;--bg-el:#161820;--bg-input:#0a0b0f;--border:#2a2d38;--border-strong:#3a3e4a;--border-subtle:#1d1f27;--text:#e8e6df;--text-muted:#9c9a91;--text-dim:#6b6a65;--accent:#e8a147;--accent-bright:#ffb95a;--accent-dim:#8a6228;--accent-bg:rgba(232,161,71,0.08);--moss:#7ba05b;--moss-bg:rgba(123,160,91,0.10);--terracotta:#c55a3b;--terracotta-bg:rgba(197,90,59,0.10);--ochre:#d4a13a;--ochre-bg:rgba(212,161,58,0.10);--slate:#7d93a8;--slate-bg:rgba(125,147,168,0.10);--mist:#8d8b82;--mist-bg:rgba(141,139,130,0.10);--font-display:'Fraunces',Georgia,serif;--font-body:'Inter',-apple-system,sans-serif;--font-mono:'JetBrains Mono','SF Mono',Menlo,monospace;--shadow-lg:0 12px 40px rgba(0,0,0,0.45)}
+    *{box-sizing:border-box}html,body{margin:0;padding:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+    body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,0.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.012) 1px,transparent 1px);background-size:32px 32px}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,0.4) 100%)}
+    .app{position:relative;z-index:1}
+    .topbar{display:flex;align-items:center;padding:16px 40px;border-bottom:1px solid var(--border-subtle);background:var(--bg)}
+    .brand{display:flex;align-items:baseline;gap:14px}.brand-mark{font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-0.02em}.brand-mark .accent{color:var(--accent);font-style:italic}
+    .brand-tag{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--text-dim);padding:3px 8px;border:1px solid var(--border);border-radius:3px}
+    .topbar-right{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:16px}
+    .main{max-width:1400px;margin:0 auto;padding:32px 40px 80px}
+    .card-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:var(--text-dim);margin-bottom:8px}
+    .section-heading{font-family:var(--font-display);font-weight:500;font-size:28px;letter-spacing:-0.02em;margin:0 0 6px}.section-heading .italic{font-style:italic;color:var(--accent)}
+    .section-sub{font-size:13px;color:var(--text-muted);margin:0 0 24px;max-width:620px}
+    /* Fields */
+    .field{margin-bottom:16px}.field label{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:5px}
+    .field input,.field textarea,.field select{width:100%;padding:9px 12px;background:var(--bg-input);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:var(--font-mono);font-size:13px;transition:border-color 0.15s}
+    .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+    .field input::placeholder,.field textarea::placeholder{color:var(--text-dim)}
+    .field select{-webkit-appearance:none;cursor:pointer}
+    .field textarea{resize:vertical;min-height:56px;line-height:1.6}
+    .field .hint{font-size:11px;color:var(--text-dim);margin-top:4px}
+    .field-row{display:flex;gap:16px}.field-row .field{flex:1}
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;background:var(--accent);color:#1a1408;border:none;border-radius:4px;font-family:var(--font-body);font-weight:600;font-size:13px;cursor:pointer;transition:background 0.15s,transform 0.1s}
+    .btn:hover{background:var(--accent-bright)}.btn:active{transform:translateY(1px)}
+    .btn-block{width:100%;justify-content:center;padding:11px}
+    .btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--border-strong);font-size:12px;padding:6px 12px;border-radius:4px;font-family:var(--font-body);font-weight:500;cursor:pointer;transition:all 0.15s}
+    .btn-ghost:hover{background:var(--accent-bg);border-color:var(--accent)}
+    .btn-sm{padding:5px 10px;font-size:11px}
+    .btn-danger{background:var(--terracotta)}.btn-danger:hover{background:#d4644b}
+    /* Card */
+    .card{max-width:520px;margin:40px auto;background:var(--bg-el);border:1px solid var(--border);border-radius:6px;padding:32px 36px;box-shadow:var(--shadow-lg);position:relative}
+    .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+    .card h2{font-family:var(--font-display);font-size:24px;font-weight:500;margin:0 0 24px}
+    /* Panel */
+    .panel{background:var(--bg-el);border:1px solid var(--border);border-radius:6px;padding:20px 24px;margin-bottom:20px}
+    .panel h3{font-family:var(--font-display);font-size:18px;font-weight:500;margin:0 0 14px;letter-spacing:-0.01em}
+    /* Tabs */
+    .tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:28px}
+    .tab{padding:10px 20px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-dim);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;background:none;border-top:none;border-left:none;border-right:none}
+    .tab:hover{color:var(--text)}.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .tab-content{display:none}.tab-content.active{display:block;animation:fadeIn 0.3s ease-out}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    /* Pills */
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:100px;font-family:var(--font-mono);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;white-space:nowrap;border:1px solid transparent}
+    .pill::before{content:'';width:6px;height:6px;border-radius:50%}
+    .pill.ok{color:var(--moss);background:var(--moss-bg);border-color:rgba(123,160,91,0.25)}.pill.ok::before{background:var(--moss)}
+    .pill.critical{color:var(--terracotta);background:var(--terracotta-bg);border-color:rgba(197,90,59,0.3)}.pill.critical::before{background:var(--terracotta)}
+    .pill.moderate{color:var(--ochre);background:var(--ochre-bg)}.pill.moderate::before{background:var(--ochre)}
+    .pill.advisory{color:var(--slate);background:var(--slate-bg)}.pill.advisory::before{background:var(--slate)}
+    .pill.warn{color:var(--ochre);background:var(--ochre-bg);border-color:rgba(212,161,58,0.25)}.pill.warn::before{background:var(--ochre)}
+    .pill.empty{color:var(--text-dim);background:transparent;border-color:var(--border)}.pill.empty::before{background:var(--text-dim)}
+    .impl{display:inline-block;padding:3px 8px;border-radius:3px;font-family:var(--font-mono);font-size:10px;background:var(--bg-input);color:var(--text-muted);border:1px solid var(--border)}
+    /* Table */
+    .data-table{width:100%;border-collapse:collapse;font-size:13px}
+    .data-table th{padding:10px 12px;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-dim);text-align:left;border-bottom:1px solid var(--border);font-weight:500}
+    .data-table td{padding:10px 12px;border-bottom:1px solid var(--border-subtle);vertical-align:middle}
+    .data-table tr:hover{background:rgba(232,161,71,0.03)}
+    .mono{font-family:var(--font-mono);font-size:12px}.mono-dim{font-family:var(--font-mono);font-size:11px;color:var(--text-muted)}
+    /* URL form */
+    .url-form{display:flex;gap:16px;align-items:flex-end;margin-bottom:20px}
+    .url-form .field{flex:1;margin-bottom:0}
+    /* Banner */
+    .banner{padding:12px 18px;margin-bottom:18px;background:var(--bg-el);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:4px;font-size:13px;color:var(--text-muted);display:none}
+    .banner.active{display:block}.banner strong{color:var(--text)}
+    /* Modal */
+    .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(14,15,19,0.85);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center}
+    .modal-backdrop.active{display:flex}
+    .modal-content{background:var(--bg-el);border:1px solid var(--border);border-radius:6px;padding:28px 36px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:14px;font-family:var(--font-mono);font-size:13px}
+    .spinner{width:16px;height:16px;border:2px solid var(--border-strong);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    /* Empty state */
+    .empty-state{text-align:center;padding:40px 20px;color:var(--text-dim);font-size:14px}
+    .empty-state .icon{font-size:32px;margin-bottom:12px;opacity:0.4}
+    /* Checkbox list */
+    .activity-check{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border-subtle);border-radius:4px;margin-bottom:6px;transition:background 0.15s}
+    .activity-check:hover{background:rgba(232,161,71,0.03)}
+    .activity-check input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+    .activity-check .name{flex:1;font-size:13px}.activity-check .id{font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
+    /* Responsive */
+    @media(max-width:720px){.main{padding:20px 16px}.topbar{padding:12px 16px}.field-row{flex-direction:column}.url-form{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">Observatory<span class="accent">.</span></div><div class="brand-tag">Adobe Target · Activity Monitor</div></div>
+      <div class="topbar-right"><span id="vault-status" class="pill empty">Locked</span></div>
+    </header>
+
+    <main class="main">
+      <!-- Passphrase screen -->
+      <div id="auth-view">
+        <div class="card" id="auth-card">
+          <div class="card-label" id="auth-label">Loading…</div>
+          <h2 id="auth-title">Observatory</h2>
+          <form onsubmit="return false;" id="auth-form">
+            <div class="field">
+              <label for="passphrase-input" id="passphrase-label">Passphrase</label>
+              <input type="password" id="passphrase-input" placeholder="Enter your passphrase" required>
+              <div class="hint" id="passphrase-hint"></div>
+            </div>
+            <button type="button" id="auth-submit" class="btn btn-block">Unlock</button>
+          </form>
+          <div id="auth-error" style="color:var(--terracotta);margin-top:12px;font-size:13px;display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Main content (hidden until unlocked) -->
+      <div id="main-view" style="display:none;">
+        <div class="tabs">
+          <button class="tab active" data-tab="configure">Configure</button>
+          <button class="tab" data-tab="validator">Validator</button>
+          <button class="tab" data-tab="dashboard">Dashboard</button>
+        </div>
+
+        <!-- ============ CONFIGURE TAB ============ -->
+        <div class="tab-content active" id="tab-configure">
+          <div class="card-label">Configuration</div>
+          <h1 class="section-heading">Manage clients and <span class="italic">monitoring</span></h1>
+          <p class="section-sub">Add Target tenants, discover their activities, and configure which ones to monitor.</p>
+
+          <!-- Client list -->
+          <div class="panel" id="client-list-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h3 style="margin:0;">Clients</h3>
+              <button class="btn-ghost btn-sm" onclick="showAddClient()">+ Add Client</button>
+            </div>
+            <div id="client-list"></div>
+          </div>
+
+          <!-- Add client form (hidden) -->
+          <div class="panel" id="add-client-panel" style="display:none;">
+            <h3>Add New Client</h3>
+            <div class="field"><label>Client Name</label><input type="text" id="new-client-name" placeholder="e.g. Acme Corp"></div>
+            <div class="field"><label>Tenant ID</label><input type="text" id="new-client-tenant" placeholder="e.g. acmecorp"></div>
+            <div class="field"><label>API Key (Client ID for Target API)</label><input type="password" id="new-client-apikey" placeholder="Adobe I/O API key"></div>
+
+            <div class="field" style="margin-top:12px;">
+              <label>Authentication Method</label>
+              <div style="display:flex;gap:12px;margin-top:6px;">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;">
+                  <input type="radio" name="new-auth-method" value="oauth" checked onchange="toggleAuthFields()"> OAuth (auto-refresh)
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;">
+                  <input type="radio" name="new-auth-method" value="manual" onchange="toggleAuthFields()"> Manual token
+                </label>
+              </div>
+            </div>
+
+            <div id="oauth-fields">
+              <div class="field"><label>OAuth Client ID</label><input type="text" id="new-oauth-client-id" placeholder="From Adobe Developer Console"></div>
+              <div class="field"><label>OAuth Client Secret</label><input type="password" id="new-oauth-client-secret" placeholder="OAuth client secret"></div>
+              <div class="field"><label>Scopes</label><input type="text" id="new-oauth-scopes" placeholder="openid,AdobeID,read_organizations" value="openid,AdobeID,read_organizations"></div>
+              <p style="font-size:11px;color:var(--text-muted);margin-top:4px;">Token refreshes automatically every 24 hours. No manual intervention needed.</p>
+            </div>
+
+            <div id="manual-token-field" style="display:none;">
+              <div class="field"><label>Bearer Token</label><input type="password" id="new-client-token" placeholder="IMS access token (valid 24h)"></div>
+              <p style="font-size:11px;color:var(--text-muted);margin-top:4px;">Must be refreshed manually every 24 hours.</p>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:12px;">
+              <button class="btn" onclick="saveClient()">Save Client</button>
+              <button class="btn-ghost" onclick="hideAddClient()">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Selected client detail (hidden until a client is selected) -->
+          <div class="panel" id="client-detail-panel" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h3 id="client-detail-title" style="margin:0;"></h3>
+              <div style="display:flex;gap:8px;">
+                <button class="btn-ghost btn-sm" onclick="refreshTokenUI()">Refresh Token</button>
+                <button class="btn-ghost btn-sm btn-danger" onclick="deleteClientUI()" style="color:var(--terracotta);border-color:rgba(197,90,59,0.3)">Delete</button>
+              </div>
+            </div>
+            <div id="client-token-status" style="margin-bottom:16px;font-size:13px;"></div>
+
+            <!-- Discover + Add monitoring -->
+            <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;">
+              <h3>Discover Activities</h3>
+              <div class="url-form">
+                <div class="field"><label>URL to Scan</label><input type="text" id="config-discover-url" placeholder="https://example.com/page"></div>
+                <button class="btn" onclick="discoverForConfig()">Discover</button>
+              </div>
+              <div id="discover-results" style="display:none;">
+                <div id="discover-activity-list"></div>
+                <div class="field-row" style="margin-top:14px;">
+                  <div class="field">
+                    <label>Check Frequency</label>
+                    <select id="config-frequency">
+                      <option value="1m">Every minute (testing)</option>
+                      <option value="15m">Every 15 minutes</option>
+                      <option value="30m">Every 30 minutes</option>
+                      <option value="1h" selected>Every hour</option>
+                      <option value="4h">Every 4 hours</option>
+                      <option value="daily">Daily</option>
+                      <option value="weekly">Weekly (select days)</option>
+                    </select>
+                  </div>
+                  <div class="field" id="check-days-field" style="display:none;">
+                    <label>Days to Run</label>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;" id="check-days-container"></div>
+                  </div>
+                </div>
+                <div class="field"><label>Alert Recipients</label><input type="text" id="config-recipients" placeholder="email1@example.com, email2@example.com"></div>
+                <button class="btn" onclick="saveMonitoring()">Add to Monitoring</button>
+              </div>
+            </div>
+
+            <!-- Currently monitored -->
+            <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:20px;">
+              <h3>Currently Monitored</h3>
+              <div id="monitored-list"></div>
+            </div>
+          </div>
+
+          <!-- Refresh token / OAuth config modal -->
+          <div class="panel" id="refresh-token-panel" style="display:none;">
+            <h3 id="refresh-panel-title">Token Management</h3>
+            <div id="refresh-oauth-section" style="display:none;">
+              <p style="font-size:13px;color:var(--sage);margin-bottom:12px;">✓ OAuth auto-refresh is active. Token refreshes automatically.</p>
+              <div class="field"><label>Update OAuth Client ID</label><input type="text" id="edit-oauth-client-id" placeholder="From Adobe Developer Console"></div>
+              <div class="field"><label>Update OAuth Client Secret</label><input type="password" id="edit-oauth-client-secret" placeholder="Leave blank to keep current"></div>
+              <div class="field"><label>Scopes</label><input type="text" id="edit-oauth-scopes" placeholder="openid,AdobeID,read_organizations"></div>
+              <div style="display:flex;gap:10px;margin-top:12px;">
+                <button class="btn" onclick="submitUpdateOAuth()">Update OAuth Credentials</button>
+                <button class="btn-ghost" onclick="switchToManual()">Switch to Manual Token</button>
+                <button class="btn-ghost" onclick="hideRefreshToken()">Close</button>
+              </div>
+            </div>
+            <div id="refresh-manual-section" style="display:none;">
+              <p style="font-size:13px;color:var(--text-muted);">Adobe IMS tokens expire every 24 hours. Paste a fresh token below.</p>
+              <div class="field"><label>New Bearer Token</label><input type="text" id="refresh-token-input" placeholder="New IMS access token"></div>
+              <div style="display:flex;gap:10px;margin-top:12px;">
+                <button class="btn" onclick="submitRefreshToken()">Update Token</button>
+                <button class="btn-ghost" onclick="switchToOAuth()">Switch to OAuth (auto-refresh)</button>
+                <button class="btn-ghost" onclick="hideRefreshToken()">Cancel</button>
+              </div>
+            </div>
+            <div id="refresh-switch-oauth" style="display:none;">
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">Enter OAuth credentials from Adobe Developer Console to enable auto-refresh.</p>
+              <div class="field"><label>OAuth Client ID</label><input type="text" id="switch-oauth-client-id" placeholder="From Adobe Developer Console"></div>
+              <div class="field"><label>OAuth Client Secret</label><input type="password" id="switch-oauth-client-secret" placeholder="OAuth client secret"></div>
+              <div class="field"><label>Scopes</label><input type="text" id="switch-oauth-scopes" value="openid,AdobeID,read_organizations"></div>
+              <div style="display:flex;gap:10px;margin-top:12px;">
+                <button class="btn" onclick="submitSwitchToOAuth()">Enable OAuth Auto-Refresh</button>
+                <button class="btn-ghost" onclick="hideRefreshToken()">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ VALIDATOR TAB ============ -->
+        <div class="tab-content" id="tab-validator">
+          <div class="card-label">Ad-Hoc Validator</div>
+          <h1 class="section-heading">Inspect pages, <span class="italic">verify</span> what's live.</h1>
+          <p class="section-sub">Enter credentials and URLs for a one-off check. For ongoing monitoring, use the Configure tab.</p>
+
+          <div class="panel" id="v-creds-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3 style="margin:0;font-family:var(--font-display);font-size:16px;font-weight:500;">Credentials</h3>
+              <button class="btn-ghost btn-sm" id="v-creds-toggle" style="display:none;" onclick="$('#v-creds-fields').toggle();$(this).text($('#v-creds-fields').is(':visible')?'Hide':'Show')">Show</button>
+            </div>
+            <div id="v-creds-fields">
+            <div class="field-row">
+              <div class="field"><label>Tenant ID</label><input type="text" id="v-tenant" placeholder="e.g. mycompany"></div>
+              <div class="field"><label>API Key</label><input type="password" id="v-apikey" placeholder="API key"></div>
+              <div class="field"><label>Bearer Token</label><input type="password" id="v-token" placeholder="Bearer token"></div>
+            </div>
+            </div>
+          </div>
+
+          <div class="url-form">
+            <div class="field"><label>Target URLs</label><textarea id="v-urls" rows="2" placeholder="https://example.com/page1, https://example.com/page2"></textarea><div class="hint">Comma-separated. Each scanned sequentially.</div></div>
+            <button class="btn" id="v-discover-btn">Discover</button>
+          </div>
+
+          <div class="banner" id="v-banner"></div>
+          <div class="panel" id="v-table-wrap" style="display:none;"><table class="data-table" id="v-table"><thead><tr><th>URL</th><th>Activity</th><th>Experience</th><th>Impl</th><th></th><th>Status</th><th>Details</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <!-- ============ DASHBOARD TAB ============ -->
+        <div class="tab-content" id="tab-dashboard">
+          <div class="card-label">Health Dashboard</div>
+          <h1 class="section-heading">Activity <span class="italic">health</span> at a glance</h1>
+          <p class="section-sub">Overview of all monitored activities across clients.</p>
+
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap;">
+            <button class="btn-ghost" onclick="loadDashboard()">Refresh Now</button>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;">
+              <input type="checkbox" id="auto-refresh-toggle" style="accent-color:var(--accent);">
+              Auto-refresh every 60s
+            </label>
+            <span id="scheduler-status" class="pill empty" style="margin-left:auto;"></span>
+            <span id="last-refresh-time" class="mono-dim"></span>
+          </div>
+
+          <div id="dashboard-summary" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;"></div>
+
+          <div class="panel" id="dashboard-table-wrap">
+            <table class="data-table" id="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>Activity</th>
+                  <th>URL</th>
+                  <th>Impl</th>
+                  <th>Status</th>
+                  <th>Last Checked</th>
+                  <th>Failures</th>
+                  <th>Report</th>
+                  <th>History</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- Check history drilldown panel (hidden until an activity is clicked) -->
+          <div class="panel" id="history-panel" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h3 id="history-title" style="margin:0;font-family:var(--font-display);font-weight:500;font-size:18px;"></h3>
+              <button class="btn-ghost btn-sm" onclick="$('#history-panel').hide()">Close</button>
+            </div>
+
+            <!-- History tabs: Checks / Alerts -->
+            <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px;">
+              <button class="tab htab active" data-htab="checks" onclick="switchHistoryTab('checks')">Check Runs</button>
+              <button class="tab htab" data-htab="alerts" onclick="switchHistoryTab('alerts')">Alerts Sent</button>
+            </div>
+
+            <div id="history-checks-tab">
+              <table class="data-table" id="history-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Impact</th>
+                    <th>Duration</th>
+                    <th>Missing Selectors</th>
+                    <th>Impl</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div id="history-alerts-tab" style="display:none;">
+              <table class="data-table" id="alerts-table">
+                <thead>
+                  <tr>
+                    <th>Sent At</th>
+                    <th>Subject</th>
+                    <th>Recipients</th>
+                    <th>Status</th>
+                    <th>Impact</th>
+                    <th>Report</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Reports Panel -->
+          <div class="panel" id="recent-reports-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h3 style="margin:0;font-family:var(--font-display);font-weight:500;font-size:18px;">Recent Reports</h3>
+              <button class="btn-ghost btn-sm" onclick="loadRecentReports()">Refresh</button>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Interactive reports generated with each alert. Each includes a side-by-side slider comparison of the broken experience vs default.</p>
+            <div id="recent-reports-content"><div class="empty-state" style="padding:20px;"><div class="icon">📋</div>Reports appear here after the first alert is sent.</div></div>
+          </div>
+
+          <!-- Conflict Detection Panel -->
+          <div class="panel" id="conflicts-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h3 style="margin:0;font-family:var(--font-display);font-weight:500;font-size:18px;">Activity Conflicts</h3>
+              <div style="display:flex;gap:8px;">
+                <button class="btn-ghost btn-sm" onclick="loadConflicts()">Quick Scan</button>
+                <button class="btn btn-sm" onclick="loadFullScan()" style="font-size:12px;">Full Account Scan</button>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:6px;">Detects activities competing for the same DOM elements on shared pages.</p>
+            <p style="font-size:11px;color:var(--text-muted);margin-bottom:14px;"><strong>Quick Scan:</strong> checks monitored activities only. <strong>Full Account Scan:</strong> fetches ALL activities from Target API that fire on your monitored pages — catches conflicts from activities you're not monitoring.</p>
+            <div id="conflicts-content"><div class="empty-state" style="padding:20px;"><div class="icon">🔍</div>Run a scan after the scheduler has completed at least one check.</div></div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="loading-modal"><div class="modal-content"><div class="spinner"></div><div id="loading-text">Working…</div></div></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    // ============ State ============
+    let selectedClientId = null;
+    let discoveredActivities = [];
+    let validatorData = [];
+
+    const STATUS_CLASS = {'DELIVERED_AND_HEALTHY':'ok','DELIVERED_BUT_SELECTORS_MISSING':'critical','NOT_DELIVERED':'advisory','NAVIGATION_FAILED':'advisory','PARTIALLY_UNCHECKABLE':'empty','NO_CODE':'ok'};
+    const STATUS_LABEL = {'DELIVERED_AND_HEALTHY':'Healthy','DELIVERED_BUT_SELECTORS_MISSING':'Broken','NOT_DELIVERED':'Not Delivered','NAVIGATION_FAILED':'Nav Failed','PARTIALLY_UNCHECKABLE':'Uncheckable','NO_CODE':'No Code'};
+    const IMPACT_CLASS = {'No Issues':'ok','Advisory':'advisory','Moderate Impact':'moderate','Critical Impact':'critical','Operational Issue':'advisory','Unknown':'empty'};
+
+    function esc(s){return s==null?'':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+    function showLoading(t){$('#loading-text').text(t||'Working…');$('#loading-modal').addClass('active')}
+    function hideLoading(){$('#loading-modal').removeClass('active')}
+    async function api(method,path,body){
+      const opts={method,headers:{'Content-Type':'application/json'}};
+      if(body)opts.body=JSON.stringify(body);
+      const r=await fetch('/api'+path,opts);
+      const data=await r.json();
+      if(!r.ok)throw new Error(data.error||`HTTP ${r.status}`);
+      return data;
+    }
+
+    // ============ Auth ============
+    async function checkAuth(){
+      const s=await api('GET','/auth/status');
+      if(s.unlocked){enterApp();return}
+      $('#auth-view').show();$('#main-view').hide();
+      if(!s.configured){
+        $('#auth-label').text('First Run — Create Passphrase');
+        $('#auth-title').html('Set up your <em style="color:var(--accent)">vault</em>');
+        $('#passphrase-hint').text('Choose a passphrase to encrypt your stored credentials. You will need this every time the server starts.');
+        $('#auth-submit').text('Create & Enter');
+        $('#auth-submit').off('click').on('click',async()=>{
+          const p=$('#passphrase-input').val();
+          if(!p||p.length<4){showError('At least 4 characters.');return}
+          try{await api('POST','/auth/setup',{passphrase:p});enterApp()}catch(e){showError(e.message)}
+        });
+      } else {
+        $('#auth-label').text('Vault Locked');
+        $('#auth-title').html('Unlock the <em style="color:var(--accent)">observatory</em>');
+        $('#passphrase-hint').text('Enter your passphrase to decrypt stored credentials.');
+        $('#auth-submit').text('Unlock');
+        $('#auth-submit').off('click').on('click',async()=>{
+          const p=$('#passphrase-input').val();
+          if(!p){showError('Enter your passphrase.');return}
+          try{await api('POST','/auth/unlock',{passphrase:p});enterApp()}catch(e){showError(e.message)}
+        });
+      }
+    }
+    function showError(msg){$('#auth-error').text(msg).show()}
+    function enterApp(){$('#auth-view').hide();$('#main-view').show();$('#vault-status').removeClass('empty').addClass('ok').text('Unlocked');loadClients();loadDashboard()}
+    $('#passphrase-input').on('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#auth-submit').click()}});
+
+    // ============ Tabs — only top-level nav tabs, not history sub-tabs ============
+    $('.tabs > .tab').on('click',function(){$('.tabs > .tab').removeClass('active');$(this).addClass('active');$('.tab-content').removeClass('active');$('#tab-'+$(this).data('tab')).addClass('active')});
+
+    // ============ Clients ============
+    async function loadClients(){
+      try{
+        const clients=await api('GET','/clients');
+        const $list=$('#client-list').empty();
+        if(clients.length===0){$list.html('<div class="empty-state"><div class="icon">📡</div>No clients configured yet. Add your first Adobe Target tenant.</div>');return}
+        clients.forEach(c=>{
+          let tokenPill;
+          if(c.authMethod==='oauth'){
+            tokenPill=c.isTokenExpired?'<span class="pill warn">OAuth — Token Error</span>':'<span class="pill ok">OAuth Auto-Refresh</span>';
+          }else{
+            tokenPill=c.isTokenExpired?'<span class="pill warn">Token Expired</span>':'<span class="pill ok">Token Valid</span>';
+          }
+          $list.append(`<div class="activity-check" style="cursor:pointer" onclick="selectClient(${c.id})"><div class="name"><strong>${esc(c.name)}</strong> <span class="mono-dim">${esc(c.tenantId)}</span></div><div>${tokenPill}</div></div>`);
+        });
+      }catch(e){console.error(e)}
+    }
+
+    function showAddClient(){$('#add-client-panel').show();$('#client-list-panel').hide();toggleAuthFields()}
+    function hideAddClient(){$('#add-client-panel').hide();$('#client-list-panel').show()}
+
+    function toggleAuthFields(){
+      const method=$('input[name="new-auth-method"]:checked').val();
+      if(method==='oauth'){$('#oauth-fields').show();$('#manual-token-field').hide()}
+      else{$('#oauth-fields').hide();$('#manual-token-field').show()}
+    }
+
+    async function saveClient(){
+      const name=$('#new-client-name').val().trim();
+      const tenantId=$('#new-client-tenant').val().trim();
+      const apiKey=$('#new-client-apikey').val().trim();
+      const authMethod=$('input[name="new-auth-method"]:checked').val()||'manual';
+      const payload={name,tenantId,apiKey,authMethod};
+
+      if(authMethod==='oauth'){
+        payload.oauthClientId=$('#new-oauth-client-id').val().trim();
+        payload.oauthClientSecret=$('#new-oauth-client-secret').val().trim();
+        payload.oauthScopes=$('#new-oauth-scopes').val().trim()||'openid,AdobeID,read_organizations';
+        if(!name||!tenantId||!apiKey||!payload.oauthClientId||!payload.oauthClientSecret){alert('All OAuth fields required.');return}
+      }else{
+        payload.bearerToken=$('#new-client-token').val().trim();
+        if(!name||!tenantId||!apiKey||!payload.bearerToken){alert('All fields required.');return}
+      }
+      try{
+        showLoading('Saving client…');
+        await api('POST','/clients',payload);
+        hideLoading();hideAddClient();
+        $('#new-client-name,#new-client-tenant,#new-client-apikey,#new-client-token,#new-oauth-client-id,#new-oauth-client-secret').val('');
+        loadClients();
+      }catch(e){hideLoading();alert(e.message)}
+    }
+
+    let selectedClientAuthMethod='manual';
+    async function selectClient(id){
+      selectedClientId=id;
+      try{
+        const c=await api('GET','/clients/'+id);
+        selectedClientAuthMethod=c.authMethod||'manual';
+        $('#client-detail-title').text(c.name+' ('+c.tenantId+')');
+        let tokenHtml;
+        if(c.authMethod==='oauth'){
+          tokenHtml=c.isTokenExpired
+            ?'<span class="pill warn">OAuth Error</span> — token refresh failed. Check credentials.'
+            :'<span class="pill ok">OAuth Auto-Refresh</span> — tokens managed automatically.';
+        }else{
+          tokenHtml=c.isTokenExpired
+            ?'<span class="pill warn">Token Expired</span> — refresh before running checks.'
+            :'<span class="pill ok">Token Valid</span> — updated '+esc(c.tokenUpdatedAt||'unknown');
+        }
+        $('#client-token-status').html(tokenHtml);
+        $('#client-detail-panel').show();
+        $('#discover-results').hide();
+        loadMonitored(id);
+      }catch(e){alert(e.message)}
+    }
+
+    function refreshTokenUI(){
+      $('#refresh-token-panel').show();$('#client-detail-panel').hide();
+      // Show correct section based on auth method
+      $('#refresh-oauth-section,#refresh-manual-section,#refresh-switch-oauth').hide();
+      if(selectedClientAuthMethod==='oauth'){
+        $('#refresh-panel-title').text('OAuth Configuration');
+        $('#refresh-oauth-section').show();
+      }else{
+        $('#refresh-panel-title').text('Refresh Bearer Token');
+        $('#refresh-manual-section').show();
+      }
+    }
+    function hideRefreshToken(){$('#refresh-token-panel').hide();$('#client-detail-panel').show()}
+
+    async function submitRefreshToken(){
+      const t=$('#refresh-token-input').val().trim();
+      if(!t){alert('Token required.');return}
+      try{
+        await api('PUT','/clients/'+selectedClientId+'/token',{bearerToken:t});
+        $('#refresh-token-input').val('');hideRefreshToken();selectClient(selectedClientId);loadClients();
+      }catch(e){alert(e.message)}
+    }
+
+    async function submitUpdateOAuth(){
+      const clientId=$('#edit-oauth-client-id').val().trim();
+      const clientSecret=$('#edit-oauth-client-secret').val().trim();
+      const scopes=$('#edit-oauth-scopes').val().trim();
+      if(!clientId||!clientSecret){alert('Client ID and Secret required.');return}
+      try{
+        showLoading('Saving OAuth credentials…');
+        await api('PUT','/clients/'+selectedClientId+'/oauth',{oauthClientId:clientId,oauthClientSecret:clientSecret,oauthScopes:scopes});
+        hideLoading();$('#edit-oauth-client-id,#edit-oauth-client-secret').val('');
+        hideRefreshToken();selectClient(selectedClientId);loadClients();
+      }catch(e){hideLoading();alert(e.message)}
+    }
+
+    function switchToManual(){
+      if(!confirm('Switch to manual token? You will need to paste a new token every 24 hours.'))return;
+      api('PUT','/clients/'+selectedClientId+'/auth-method',{authMethod:'manual'}).then(()=>{
+        selectedClientAuthMethod='manual';hideRefreshToken();selectClient(selectedClientId);loadClients();
+      }).catch(e=>alert(e.message));
+    }
+
+    function switchToOAuth(){
+      $('#refresh-manual-section').hide();
+      $('#refresh-switch-oauth').show();
+      $('#refresh-panel-title').text('Enable OAuth Auto-Refresh');
+    }
+
+    async function submitSwitchToOAuth(){
+      const clientId=$('#switch-oauth-client-id').val().trim();
+      const clientSecret=$('#switch-oauth-client-secret').val().trim();
+      const scopes=$('#switch-oauth-scopes').val().trim();
+      if(!clientId||!clientSecret){alert('Client ID and Secret required.');return}
+      try{
+        showLoading('Enabling OAuth…');
+        await api('PUT','/clients/'+selectedClientId+'/oauth',{oauthClientId:clientId,oauthClientSecret:clientSecret,oauthScopes:scopes});
+        hideLoading();$('#switch-oauth-client-id,#switch-oauth-client-secret').val('');
+        selectedClientAuthMethod='oauth';hideRefreshToken();selectClient(selectedClientId);loadClients();
+      }catch(e){hideLoading();alert(e.message)}
+    }
+
+    async function deleteClientUI(){
+      if(!confirm('Delete this client and all its monitored activities?'))return;
+      try{await api('DELETE','/clients/'+selectedClientId);selectedClientId=null;$('#client-detail-panel').hide();loadClients()}catch(e){alert(e.message)}
+    }
+
+    // ============ Discover + Configure Monitoring ============
+    async function discoverForConfig(){
+      const url=$('#config-discover-url').val().trim();
+      if(!url){alert('Enter a URL.');return}
+      try{
+        showLoading('Scanning page…');
+        const data=await api('POST','/clients/'+selectedClientId+'/discover',{url});
+        hideLoading();
+        discoveredActivities=data.activities||[];
+        const $list=$('#discover-activity-list').empty();
+        if(discoveredActivities.length===0){$list.html('<div class="empty-state">No activities found on this URL.</div>')}
+        else{
+          discoveredActivities.forEach((a,i)=>{
+            $list.append(`<div class="activity-check"><input type="checkbox" checked id="disc-${i}"><div class="name">${esc(a.activityName)}</div><div class="id">${esc(a.activityId)}</div><div class="impl">${esc(a.implementation)}</div></div>`);
+          });
+        }
+        $('#discover-results').show();
+      }catch(e){hideLoading();alert(e.message)}
+    }
+
+    // Weekly day selector
+    const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    (function(){
+      const $c=$('#check-days-container');
+      DAYS.forEach(d=>{$c.append(`<label style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted);cursor:pointer"><input type="checkbox" value="${d.toLowerCase()}" style="accent-color:var(--accent)">${d.slice(0,3)}</label>`)});
+    })();
+    $('#config-frequency').on('change',function(){$('#check-days-field').toggle($(this).val()==='weekly')});
+
+    async function saveMonitoring(){
+      const url=$('#config-discover-url').val().trim();
+      const freq=$('#config-frequency').val();
+      const recipients=$('#config-recipients').val().trim();
+      let checkDays=null;
+      if(freq==='weekly'){
+        checkDays=[];
+        $('#check-days-container input:checked').each(function(){checkDays.push($(this).val())});
+        if(checkDays.length===0){alert('Select at least one day.');return}
+      }
+      const selected=[];
+      discoveredActivities.forEach((a,i)=>{if($('#disc-'+i).is(':checked'))selected.push({...a,checkFrequency:freq,checkDays,alertRecipients:recipients||null})});
+      if(selected.length===0){alert('Select at least one activity.');return}
+      try{
+        showLoading('Saving monitoring config…');
+        await api('POST','/clients/'+selectedClientId+'/monitor',{url,activities:selected});
+        hideLoading();$('#discover-results').hide();$('#config-discover-url').val('');
+        loadMonitored(selectedClientId);
+      }catch(e){hideLoading();alert(e.message)}
+    }
+
+    async function loadMonitored(clientId){
+      try{
+        const activities=await api('GET','/clients/'+clientId+'/monitored');
+        const $list=$('#monitored-list').empty();
+        if(activities.length===0){$list.html('<div class="empty-state">No activities monitored for this client yet.</div>');return}
+        let html='<table class="data-table"><thead><tr><th>Activity</th><th>URL</th><th>Frequency</th><th>Next Check</th><th>Status</th><th></th></tr></thead><tbody>';
+        activities.forEach(a=>{
+          const sCls=STATUS_CLASS[a.last_status]||'empty';
+          const sLabel=STATUS_LABEL[a.last_status]||'Never Checked';
+          const nc=a.nextCheck||{};
+          const nextCheckHtml=nc.nextIn?`<span class="mono-dim" title="${esc(nc.nextAt||'')}">${esc(nc.nextIn)}</span>`:'<span class="mono-dim">—</span>';
+          const freqLabel=nc.label||esc(a.check_frequency);
+          html+=`<tr><td><strong>${esc(a.activity_name)}</strong><br><span class="mono-dim">${esc(a.activity_id)}</span></td><td class="mono-dim" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(a.page_url)}">${esc(a.page_url)}</td><td class="mono-dim">${esc(freqLabel)}</td><td>${nextCheckHtml}</td><td><span class="pill ${sCls}">${sLabel}</span></td><td><button class="btn-ghost btn-sm" onclick="removeMonitored(${a.id})" style="color:var(--terracotta)">Remove</button></td></tr>`;
+        });
+        html+='</tbody></table>';
+        $list.html(html);
+      }catch(e){console.error(e)}
+    }
+
+    async function removeMonitored(id){
+      if(!confirm('Stop monitoring this activity?'))return;
+      try{await api('DELETE','/monitor/'+id);loadMonitored(selectedClientId)}catch(e){alert(e.message)}
+    }
+
+    // ============ Validator (ad-hoc) ============
+    $('#v-discover-btn').on('click',async function(){
+      const urls=$('#v-urls').val().trim().split(',').map(u=>u.trim()).filter(Boolean);
+      const tenantId=$('#v-tenant').val().trim();
+      const apiKey=$('#v-apikey').val().trim();
+      const bearerToken=$('#v-token').val().trim();
+      if(!urls.length){alert('Enter at least one URL.');return}
+      if(!tenantId||!apiKey||!bearerToken){alert('All credentials required.');return}
+
+      validatorData=[];
+      for(let i=0;i<urls.length;i++){
+        showLoading(`Scanning ${i+1}/${urls.length}…`);
+        try{
+          const r=await fetch('/fetch-ActivitySelectorData',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:urls[i],tenantId,apiKey,bearerToken})});
+          if(!r.ok)continue;
+          const d=await r.json();
+          (d.activities||[]).forEach(a=>{validatorData.push({...a,sourceUrl:urls[i],status:null,data:null})});
+        }catch(e){console.error(e)}
+      }
+      hideLoading();
+      const $b=$('#v-banner');$b.html(`<strong>${validatorData.length}</strong> activities discovered across ${urls.length} URL(s).`).addClass('active');
+      // Collapse credentials panel after discovery
+      $('#v-creds-fields').hide();
+      $('#v-creds-toggle').show().text('Show');
+      renderValidatorTable();
+    });
+
+    function renderValidatorTable(){
+      const $tb=$('#v-table tbody').empty();
+      validatorData.forEach((a,i)=>{
+        const sPill=a.status?`<span class="pill ${IMPACT_CLASS[a.status]||'empty'}">${esc(a.status)}</span>`:'<span class="pill empty">Pending</span>';
+        const detailBtn=a.data?`<button class="btn-ghost btn-sm" onclick="openValidationDetails(${i})">View</button>`:'<span style="color:var(--text-dim)">—</span>';
+        $tb.append(`<tr><td class="mono-dim" style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.sourceUrl)}</td><td>${esc(a.ActivityName)}<br><span class="mono-dim">${esc(a.ActivityId)}</span></td><td class="mono-dim">${esc(a.ExperienceName)} · ${esc(a.ExperienceId)}</td><td><span class="impl">${esc(a.Implementation)}</span></td><td><button class="btn-ghost btn-sm" onclick="validateOne(${i})">Validate</button></td><td>${sPill}</td><td>${detailBtn}</td></tr>`);
+      });
+      $('#v-table-wrap').show();
+    }
+
+    async function validateOne(idx){
+      const a=validatorData[idx];
+      showLoading(`Validating "${a.ActivityName}"…`);
+      const tenantId=$('#v-tenant').val().trim();
+      const apiKey=$('#v-apikey').val().trim();
+      const bearerToken=$('#v-token').val().trim();
+      try{
+        const r=await fetch('/validateSelectorsOfActivity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tenantId,apiKey,bearerToken,activityId:a.ActivityId,activityName:a.ActivityName,url:a.sourceUrl})});
+        hideLoading();
+        if(!r.ok){alert('Validation failed');return}
+        const d=await r.json();
+        validatorData[idx].status=d.impact;
+        validatorData[idx].data=d;
+        renderValidatorTable();
+      }catch(e){hideLoading();alert(e.message)}
+    }
+
+    // ============ Validation Details Window ============
+    function openValidationDetails(idx){
+      const data=validatorData[idx]?.data;
+      if(!data)return;
+      const sd={'DELIVERED_AND_HEALTHY':{cls:'ok',l:'Healthy'},'DELIVERED_BUT_SELECTORS_MISSING':{cls:'critical',l:'Selectors Missing'},'NOT_DELIVERED':{cls:'advisory',l:'Not Delivered'},'NAVIGATION_FAILED':{cls:'advisory',l:'Nav Failed'},'PARTIALLY_UNCHECKABLE':{cls:'empty',l:'Uncheckable'},'NO_CODE':{cls:'ok',l:'No Code'}};
+      const st=sd[data.status]||{cls:'empty',l:data.status};
+      const ic=IMPACT_CLASS[data.impact]||'empty';
+      const list=(arr)=>(arr&&arr.length?'<ul class="ml">'+arr.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<div class="en">(none)</div>');
+      const dl=(data.deliveredActivities||[]).map(a=>`<li><strong>${esc(a.activityName)}</strong> <code>${esc(a.activityId)}</code> · exp ${esc(a.experienceName)} <code>${esc(a.source)}</code></li>`).join('');
+      const w=window.open('','_blank','width=960,height=760');
+      const d=w.document;
+      d.write(`<!DOCTYPE html><html><head><title>Validation Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f13;--bg-el:#161820;--border:#2a2d38;--text:#e8e6df;--muted:#9c9a91;--dim:#6b6a65;--accent:#e8a147;--moss:#7ba05b;--terra:#c55a3b;--ochre:#d4a13a;--slate:#7d93a8;--mist:#8d8b82}
+*{box-sizing:border-box}body{margin:0;padding:40px;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.55}
+h1{font-family:'Fraunces',serif;font-weight:500;font-size:28px;margin:0 0 6px}h1 em{color:var(--accent);font-style:italic}
+h2{font-family:'Fraunces',serif;font-weight:500;font-size:17px;margin:28px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.sub{color:var(--muted);margin:0 0 24px;font-size:13px}
+.sec{background:var(--bg-el);border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:16px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:13px}.kv .k{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);padding-top:2px}.kv .v{color:var(--text)}
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:#0a0b0f;padding:1px 5px;border-radius:3px;border:1px solid var(--border)}
+ul.ml{margin:0;padding:0;list-style:none}ul.ml li{font-family:'JetBrains Mono',monospace;font-size:12px;padding:5px 10px;background:#0a0b0f;border-left:2px solid var(--accent);margin-bottom:3px;border-radius:0 3px 3px 0}
+.en{color:var(--dim);font-style:italic;font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;border:1px solid transparent}
+.pill::before{content:'';width:6px;height:6px;border-radius:50%}
+.pill.ok{color:var(--moss);background:rgba(123,160,91,0.1)}.pill.ok::before{background:var(--moss)}
+.pill.critical{color:var(--terra);background:rgba(197,90,59,0.1)}.pill.critical::before{background:var(--terra)}
+.pill.advisory{color:var(--slate);background:rgba(125,147,168,0.1)}.pill.advisory::before{background:var(--slate)}
+.pill.empty{color:var(--mist);background:rgba(141,139,130,0.1)}.pill.empty::before{background:var(--mist)}
+ul.dv{padding:0;margin:0;list-style:none}ul.dv li{padding:6px 0;border-bottom:1px solid rgba(42,45,56,0.5)}ul.dv li:last-child{border:none}
+pre.raw{background:#0a0b0f;border:1px solid var(--border);border-radius:4px;padding:12px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);max-height:350px}
+</style></head><body>
+<h1>Validation <em>details</em></h1><p class="sub">Full verdict for this check</p>
+<div class="sec"><div class="kv">
+<div class="k">Status</div><div class="v"><span class="pill ${st.cls}">${esc(st.l)}</span></div>
+<div class="k">Impact</div><div class="v"><span class="pill ${ic}">${esc(data.impact)}</span></div>
+<div class="k">Implementation</div><div class="v"><code>${esc(data.implementation||'unknown')}</code></div>
+<div class="k">QA Param</div><div class="v">${data.qaParamConfigured?'<span class="pill ok">Configured</span>':'<span class="pill empty">Not configured</span>'}</div>
+<div class="k">Reason</div><div class="v">${esc(data.reason||'')}</div>
+</div></div>
+<h2>Activities detected in delivery responses</h2>
+<div class="sec">${dl?'<ul class="dv">'+dl+'</ul>':'<div class="en">No Target activities intercepted.</div>'}</div>
+<h2>Missing selectors</h2>
+<div class="sec"><div class="kv">
+<div class="k">CSS</div><div class="v">${list(data.missingSelectors?.CSS_Selectors)}</div>
+<div class="k">IDs</div><div class="v">${list(data.missingSelectors?.IDs_Selectors)}</div>
+<div class="k">JavaScript</div><div class="v">${list(data.missingSelectors?.JavaScript_Selectors)}</div>
+</div></div>
+${data.unresolvedJsCalls?.length?`<h2>Unresolved JS call sites</h2><div class="sec"><p style="color:var(--muted);font-size:12px;margin:0 0 10px">Dynamic arguments — review manually.</p>${list(data.unresolvedJsCalls)}</div>`:''}
+<h2>Navigation</h2><div class="sec"><div class="kv">
+<div class="k">OK</div><div class="v">${data.navigation?.ok?'yes':'no'}</div>
+<div class="k">Attempts</div><div class="v"><code>${esc(data.navigation?.attempts)}</code></div>
+${data.navigation?.error?`<div class="k">Error</div><div class="v"><code>${esc(data.navigation.error)}</code></div>`:''}
+</div></div>
+<h2>Raw response</h2><pre class="raw">${esc(JSON.stringify(data,null,2))}</pre>
+</body></html>`);
+      d.close();
+    }
+
+    // ============ Dashboard ============
+    let autoRefreshInterval = null;
+
+    $('#auto-refresh-toggle').on('change', function () {
+      if ($(this).is(':checked')) {
+        loadDashboard();
+        autoRefreshInterval = setInterval(loadDashboard, 60000);
+      } else {
+        if (autoRefreshInterval) { clearInterval(autoRefreshInterval); autoRefreshInterval = null; }
+      }
+    });
+
+    async function loadDashboard(){
+      try{
+        const [summary, activities, authStatus, latestReports] = await Promise.all([
+          api('GET','/dashboard/summary'),
+          api('GET','/dashboard/activities'),
+          api('GET','/auth/status'),
+          api('GET','/reports/latest-per-activity').catch(()=>({})),
+        ]);
+
+        const $sched = $('#scheduler-status');
+        if (authStatus.schedulerActive) {
+          $sched.removeClass('empty').addClass('ok').html('Scheduler Running');
+        } else {
+          $sched.removeClass('ok').addClass('empty').html('Scheduler Stopped');
+        }
+        $('#last-refresh-time').text('Updated ' + new Date().toLocaleTimeString());
+
+        const $s=$('#dashboard-summary').empty();
+        const counts=summary.statusCounts||{};
+        const healthy = counts.DELIVERED_AND_HEALTHY || 0;
+        const broken = counts.DELIVERED_BUT_SELECTORS_MISSING || 0;
+        const notDelivered = counts.NOT_DELIVERED || 0;
+        const total = summary.totalMonitored || 0;
+        const neverChecked = summary.neverChecked || 0;
+        const expiredTokens = summary.expiredTokenClients || 0;
+        const navFailed = counts.NAVIGATION_FAILED || 0;
+
+        const cards=[
+          { label:'Total', value:total, color:'var(--text)' },
+          { label:'Healthy', value:healthy, color:'var(--moss)' },
+          { label:'Broken', value:broken, color:'var(--terracotta)' },
+          { label:'Not Delivered', value:notDelivered, color:'var(--slate)' },
+          { label:'Never Checked', value:neverChecked, color:'var(--text-dim)' },
+        ];
+        if (expiredTokens > 0) cards.push({ label:'Expired Tokens', value:expiredTokens, color:'var(--ochre)' });
+        if (navFailed > 0) cards.push({ label:'Nav Failed', value:navFailed, color:'var(--slate)' });
+
+        cards.forEach(c=>{
+          $s.append(`<div style="background:var(--bg-el);border:1px solid var(--border);border-radius:6px;padding:14px 20px;min-width:120px;">
+            <div class="mono-dim" style="margin-bottom:4px;">${c.label}</div>
+            <div style="font-family:var(--font-display);font-size:28px;font-weight:500;color:${c.color}">${c.value}</div>
+          </div>`);
+        });
+
+        if (total > 0) {
+          const pctH = Math.round((healthy/total)*100);
+          const pctB = Math.round((broken/total)*100);
+          $s.append(`<div style="width:100%;height:6px;border-radius:3px;overflow:hidden;display:flex;background:var(--border);margin-top:4px;">
+            <div style="width:${pctH}%;background:var(--moss);"></div>
+            <div style="width:${pctB}%;background:var(--terracotta);"></div>
+            <div style="width:${100-pctH-pctB}%;background:var(--border-strong);"></div>
+          </div>`);
+        }
+
+        const $tb=$('#dashboard-table tbody').empty();
+        if(activities.length===0){
+          $tb.append('<tr><td colspan="9"><div class="empty-state">No monitored activities yet. Add some in the Configure tab.</div></td></tr>');
+          return;
+        }
+        activities.forEach(a=>{
+          const sCls=STATUS_CLASS[a.last_status]||'empty';
+          const sLabel=STATUS_LABEL[a.last_status]||'Never Checked';
+          const checked=a.last_checked_at?timeSince(a.last_checked_at):'—';
+          const failures=a.consecutive_failures>0?`<span style="color:var(--terracotta);font-weight:600;">${a.consecutive_failures}</span>`:'<span class="mono-dim">0</span>';
+          const impl = a.implementation ? `<span class="impl">${esc(a.implementation)}</span>` : '<span class="mono-dim">—</span>';
+          const brokenSince = a.first_broken_at ? `<br><span style="font-size:10px;color:var(--terracotta);">since ${timeSince(a.first_broken_at)}</span>` : '';
+          const tokenWarn = a.token_expired ? '<br><span class="pill warn" style="margin-top:2px;">Token Expired</span>' : '';
+
+          // Report button — show latest report link if one exists for this activity
+          const latestReport = latestReports[a.monitor_id];
+          const reportBtn = latestReport
+            ? `<a href="${esc(latestReport.reportUrl)}" target="_blank" class="btn-ghost btn-sm" style="font-size:11px;padding:3px 8px;text-decoration:none;border-color:${latestReport.status==='DELIVERED_BUT_SELECTORS_MISSING'?'var(--terracotta)':'var(--border)'};" title="Report from ${latestReport.createdAt}">View Report</a>`
+            : '<span class="mono-dim">—</span>';
+
+          $tb.append(`<tr>
+            <td>${esc(a.client_name)}</td>
+            <td><strong>${esc(a.activity_name)}</strong><br><span class="mono-dim">${esc(a.activity_id)}</span></td>
+            <td class="mono-dim" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(a.page_url)}">${esc(a.page_url)}</td>
+            <td>${impl}</td>
+            <td><span class="pill ${sCls}">${sLabel}</span>${brokenSince}${tokenWarn}</td>
+            <td class="mono-dim">${checked}</td>
+            <td class="mono">${failures}</td>
+            <td>${reportBtn}</td>
+            <td><button class="btn-ghost btn-sm" onclick="showHistory(${a.monitor_id},'${esc(a.activity_name).replace(/'/g,"\\'")}')">View</button></td>
+          </tr>`);
+        });
+      }catch(e){console.error('Dashboard load error:',e)}
+      // Load recent reports panel in the background (don't block dashboard render)
+      loadRecentReports().catch(()=>{});
+    }
+
+    // ============ Check History Drilldown (Piece 6) ============
+    let currentHistoryMonitorId = null;
+
+    async function showHistory(monitorId, activityName) {
+      currentHistoryMonitorId = monitorId;
+      $('#history-title').text('History: ' + activityName);
+      $('#history-panel').show();
+      switchHistoryTab('checks');
+      await loadCheckHistory(monitorId);
+    }
+
+    // ============ Recent Reports Panel ============
+    async function loadRecentReports(){
+      try{
+        const reports=await api('GET','/reports/recent');
+        const $c=$('#recent-reports-content').empty();
+        if(!reports||reports.length===0){
+          $c.html('<div class="empty-state" style="padding:20px;"><div class="icon">📋</div>No reports yet. Reports are generated when a broken alert fires.</div>');
+          return;
+        }
+        let html='<table class="data-table"><thead><tr><th>Activity</th><th>Client</th><th>Status</th><th>Generated</th><th>Screenshots</th><th></th></tr></thead><tbody>';
+        for(const r of reports){
+          const sCls=STATUS_CLASS[r.status]||'empty';
+          const sLabel=STATUS_LABEL[r.status]||esc(r.status||'Unknown');
+          const age=r.created_at?timeSince(r.created_at):'—';
+          const screenshots=[];
+          if(r.hasScreenshots) screenshots.push('Current');
+          // Show which comparison types are available
+          const hasCurrent=r.screenshot_current_path, hasDefault=r.screenshot_default_path, hasBaseline=r.screenshot_baseline_path;
+          let compLabel='';
+          if(hasCurrent&&hasDefault&&hasBaseline) compLabel='3-way';
+          else if(hasCurrent&&hasDefault) compLabel='Current + Default';
+          else if(hasCurrent&&hasBaseline) compLabel='Current + Healthy';
+          else if(hasCurrent) compLabel='Current';
+          html+=`<tr>
+            <td><strong>${esc(r.activity_name)}</strong><br><span class="mono-dim">${esc(r.activity_id)}</span></td>
+            <td class="mono-dim">${esc(r.client_name)}</td>
+            <td><span class="pill ${sCls}">${sLabel}</span></td>
+            <td class="mono-dim">${age}</td>
+            <td><span class="mono-dim" style="font-size:11px;">${compLabel||'—'}</span></td>
+            <td><a href="${esc(r.reportUrl)}" target="_blank" class="btn-ghost btn-sm" style="font-size:11px;padding:3px 8px;text-decoration:none;">Open</a></td>
+          </tr>`;
+        }
+        html+='</tbody></table>';
+        $c.html(html);
+      }catch(e){
+        $('#recent-reports-content').html(`<div class="empty-state" style="padding:20px;">Error: ${esc(e.message)}</div>`);
+      }
+    }
+
+    // ============ Conflict Detection ============
+    async function loadConflicts(){
+      try{
+        const data=await api('GET','/conflicts');
+        renderConflicts(data, false);
+      }catch(e){
+        $('#conflicts-content').html(`<div class="empty-state" style="padding:20px;"><div class="icon">⚠️</div>Error: ${esc(e.message)}</div>`);
+      }
+    }
+
+    async function loadFullScan(){
+      try{
+        showLoading('Running full account scan… This may take a minute.');
+        const data=await api('POST','/conflicts/full-scan');
+        hideLoading();
+        renderConflicts(data, true);
+      }catch(e){
+        hideLoading();
+        $('#conflicts-content').html(`<div class="empty-state" style="padding:20px;"><div class="icon">⚠️</div>Error: ${esc(e.message)}</div>`);
+      }
+    }
+
+    function renderConflicts(data, isFullScan){
+      const $c=$('#conflicts-content').empty();
+
+      // Scan stats banner for full scan
+      if(isFullScan && data.scanStats){
+        const s=data.scanStats;
+        $c.append(`<div style="background:rgba(232,161,71,0.08);border:1px solid rgba(232,161,71,0.2);border-radius:6px;padding:10px 16px;margin-bottom:14px;font-size:12px;color:var(--text-muted);">
+          <strong style="color:var(--accent);">Full Account Scan Complete</strong> — Analyzed ${s.totalAnalyzed} activities (${s.monitoredActivities} monitored + ${s.unmonitoredScanned} discovered on your pages${s.errors?' · '+s.errors+' errors':''})
+        </div>`);
+      }
+
+      if(data.totalConflicts===0){
+        $c.append('<div class="empty-state" style="padding:20px;"><div class="icon">✅</div>No conflicts detected. All activities have unique selector targets.</div>');
+        return;
+      }
+
+      // Summary bar
+      const hi=data.bySeverity.High||0, med=data.bySeverity.Medium||0, lo=data.bySeverity.Low||0;
+      let sumHtml=`<div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">`;
+      sumHtml+=`<div style="background:rgba(197,90,59,0.15);border:1px solid rgba(197,90,59,0.3);border-radius:6px;padding:8px 16px;"><span style="font-size:20px;font-weight:600;color:var(--terracotta);">${hi}</span><span style="font-size:11px;color:var(--text-muted);margin-left:6px;">High</span></div>`;
+      sumHtml+=`<div style="background:rgba(232,161,71,0.15);border:1px solid rgba(232,161,71,0.3);border-radius:6px;padding:8px 16px;"><span style="font-size:20px;font-weight:600;color:var(--accent);">${med}</span><span style="font-size:11px;color:var(--text-muted);margin-left:6px;">Medium</span></div>`;
+      sumHtml+=`<div style="background:rgba(156,163,145,0.15);border:1px solid rgba(156,163,145,0.3);border-radius:6px;padding:8px 16px;"><span style="font-size:20px;font-weight:600;color:var(--text-muted);">${lo}</span><span style="font-size:11px;color:var(--text-muted);margin-left:6px;">Low</span></div>`;
+      if(data.suppressedActivities>0){
+        sumHtml+=`<div style="background:rgba(197,90,59,0.1);border:1px solid rgba(197,90,59,0.25);border-radius:6px;padding:8px 16px;"><span style="font-size:20px;font-weight:600;color:var(--terracotta);">${data.suppressedActivities}</span><span style="font-size:11px;color:var(--text-muted);margin-left:6px;">Silently Suppressed</span></div>`;
+      }
+      sumHtml+=`</div>`;
+      $c.append(sumHtml);
+
+      // Conflicts by page
+      for(const page of data.pages){
+        let pageHtml=`<div style="margin-bottom:20px;border:1px solid var(--border);border-radius:6px;overflow:hidden;">`;
+        pageHtml+=`<div style="background:var(--card-bg);padding:10px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">`;
+        pageHtml+=`<div><span style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Page</span><br><span style="font-size:13px;color:var(--text);word-break:break-all;">${esc(page.url)}</span></div>`;
+        pageHtml+=`<div style="text-align:right;"><span style="font-size:13px;font-weight:600;color:var(--accent);">${page.conflicts.length} conflict${page.conflicts.length!==1?'s':''}</span><br><span style="font-size:11px;color:var(--text-muted);">${page.activityCount} activities</span></div>`;
+        pageHtml+=`</div>`;
+
+        // Activity list with unmonitored badge and priority
+        pageHtml+=`<div style="padding:10px 16px;border-bottom:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;">`;
+        for(const a of page.activities){
+          const isUnmon=a.status==='UNMONITORED';
+          const sc=isUnmon?'empty':(STATUS_CLASS[a.status]||'empty');
+          const badge=isUnmon?' <span style="font-size:9px;background:rgba(232,161,71,0.2);color:var(--accent);padding:1px 4px;border-radius:2px;margin-left:2px;">NOT MONITORED</span>':'';
+          const priBadge=a.priority!=null?' <span style="font-size:9px;background:rgba(156,163,145,0.2);color:var(--text-muted);padding:1px 4px;border-radius:2px;margin-left:2px;">P'+a.priority+'</span>':'';
+          pageHtml+=`<span class="pill ${sc}" style="font-size:11px;">${esc(a.name)}${priBadge}${badge}</span>`;
+        }
+        pageHtml+=`</div>`;
+
+        // Individual conflicts
+        for(const conflict of page.conflicts){
+          const sevColor=conflict.severity==='High'?'var(--terracotta)':conflict.severity==='Medium'?'var(--accent)':'var(--text-muted)';
+          const sevBg=conflict.severity==='High'?'rgba(197,90,59,0.08)':conflict.severity==='Medium'?'rgba(232,161,71,0.08)':'transparent';
+          pageHtml+=`<div style="padding:10px 16px;border-bottom:1px solid var(--border);background:${sevBg};">`;
+          pageHtml+=`<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">`;
+          pageHtml+=`<code style="font-size:12px;color:var(--accent);background:rgba(232,161,71,0.1);padding:2px 8px;border-radius:3px;">${esc(conflict.selector)}</code>`;
+          pageHtml+=`<span style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:${sevColor};">${esc(conflict.severity)} · ${esc(conflict.type.replace(/_/g,' '))}</span>`;
+          pageHtml+=`</div>`;
+          pageHtml+=`<div style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-top:4px;">${esc(conflict.explanation)}</div>`;
+
+          // Priority verdict
+          const pr=conflict.priorityResolution;
+          if(pr && pr.winner && pr.loser){
+            pageHtml+=`<div style="margin-top:8px;padding:6px 10px;background:rgba(197,90,59,0.06);border-left:3px solid var(--terracotta);border-radius:0 4px 4px 0;font-size:11px;line-height:1.5;">`;
+            pageHtml+=`<strong style="color:var(--terracotta);">⚡ Priority Verdict:</strong> `;
+            pageHtml+=`<span style="color:var(--sage);">"${esc(pr.winner.name)}"</span> <span style="color:var(--text-muted);">(P${pr.winner.priority})</span> renders — `;
+            pageHtml+=`<span style="color:var(--terracotta);">"${esc(pr.loser.name)}"</span> <span style="color:var(--text-muted);">(P${pr.loser.priority})</span> is silently suppressed.`;
+            pageHtml+=`</div>`;
+          } else if(pr && pr.reason){
+            pageHtml+=`<div style="margin-top:8px;padding:6px 10px;background:rgba(232,161,71,0.06);border-left:3px solid var(--accent);border-radius:0 4px 4px 0;font-size:11px;color:var(--text-muted);">`;
+            pageHtml+=`⚡ ${esc(pr.reason)}`;
+            pageHtml+=`</div>`;
+          }
+
+          pageHtml+=`<div style="font-size:11px;color:var(--text-muted);margin-top:6px;display:flex;gap:16px;">`;
+          const priA=conflict.activityA.priority;
+          const priB=conflict.activityB.priority;
+          pageHtml+=`<span>↔ <strong>${esc(conflict.activityA.name)}</strong>${priA!=null?' <span style="opacity:0.6;">(P'+priA+')</span>':''}</span>`;
+          pageHtml+=`<span>↔ <strong>${esc(conflict.activityB.name)}</strong>${priB!=null?' <span style="opacity:0.6;">(P'+priB+')</span>':''}</span>`;
+          pageHtml+=`</div>`;
+          pageHtml+=`</div>`;
+        }
+
+        pageHtml+=`</div>`;
+        $c.append(pageHtml);
+      }
+    }
+
+    function switchHistoryTab(tab) {
+      $('.htab').removeClass('active');
+      $(`.htab[data-htab="${tab}"]`).addClass('active');
+      $('#history-checks-tab').toggle(tab === 'checks');
+      $('#history-alerts-tab').toggle(tab === 'alerts');
+      if (tab === 'alerts' && currentHistoryMonitorId) loadAlertHistory(currentHistoryMonitorId);
+    }
+
+    async function loadCheckHistory(monitorId) {
+      try {
+        const history = await api('GET', `/history/${monitorId}?limit=50`);
+        const $tb = $('#history-table tbody').empty();
+        if (history.length === 0) { $tb.append('<tr><td colspan="7"><div class="empty-state">No check runs yet.</div></td></tr>'); return; }
+
+        history.forEach(h => {
+          const sCls = STATUS_CLASS[h.status] || 'empty';
+          const sLabel = STATUS_LABEL[h.status] || h.status;
+          const time = h.checked_at ? formatTime(h.checked_at) : '—';
+          const duration = h.duration_ms ? `${(h.duration_ms/1000).toFixed(1)}s` : '—';
+          const impl = h.implementation ? `<span class="impl">${esc(h.implementation)}</span>` : '—';
+          let missingCount = '—', missingDetail = '';
+          if (h.missing_selectors) {
+            try {
+              const m = JSON.parse(h.missing_selectors);
+              const c = (m.CSS_Selectors||[]).length, id = (m.IDs_Selectors||[]).length, js = (m.JavaScript_Selectors||[]).length;
+              const t = c + id + js;
+              missingCount = t > 0 ? `<span style="color:var(--terracotta)">${t}</span>` : '<span class="mono-dim">0</span>';
+              if (t > 0) { const p=[]; if(c) p.push(c+' CSS'); if(id) p.push(id+' ID'); if(js) p.push(js+' JS'); missingDetail=p.join(', '); }
+            } catch {}
+          }
+          $tb.append(`<tr>
+            <td class="mono-dim">${time}</td>
+            <td><span class="pill ${sCls}">${sLabel}</span></td>
+            <td class="mono-dim">${esc(h.impact||'—')}</td>
+            <td class="mono-dim">${duration}</td>
+            <td>${missingCount}${missingDetail?`<br><span style="font-size:10px;color:var(--text-dim);">${esc(missingDetail)}</span>`:''}</td>
+            <td>${impl}</td>
+            <td><button class="btn-ghost btn-sm" onclick='showCheckDetail(${JSON.stringify(h).replace(/'/g,"&#39;")})'>Detail</button></td>
+          </tr>`);
+        });
+      } catch (e) { console.error('Error loading check history:', e); }
+    }
+
+    async function loadAlertHistory(monitorId) {
+      try {
+        const alerts = await api('GET', `/history/${monitorId}/alerts`);
+        const $tb = $('#alerts-table tbody').empty();
+        if (alerts.length === 0) { $tb.append('<tr><td colspan="6"><div class="empty-state">No alerts sent.</div></td></tr>'); return; }
+        alerts.forEach(a => {
+          const impactCls = a.impact === 'Recovered' ? 'ok' : (IMPACT_CLASS[a.impact] || 'empty');
+          const reportBtn = a.reportUrl
+            ? `<a href="${esc(a.reportUrl)}" target="_blank" class="btn-ghost btn-sm" style="font-size:11px;padding:3px 8px;text-decoration:none;">View Report</a>`
+            : '<span class="mono-dim">—</span>';
+          $tb.append(`<tr>
+            <td class="mono-dim">${a.sent_at ? formatTime(a.sent_at) : '—'}</td>
+            <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(a.subject)}">${esc(a.subject||'—')}</td>
+            <td class="mono-dim">${esc(a.recipients||'—')}</td>
+            <td><span class="pill ${STATUS_CLASS[a.status]||'empty'}">${STATUS_LABEL[a.status]||esc(a.status)}</span></td>
+            <td><span class="pill ${impactCls}">${esc(a.impact||'—')}</span></td>
+            <td>${reportBtn}</td>
+          </tr>`);
+        });
+      } catch (e) { console.error('Error loading alert history:', e); }
+    }
+
+    function showCheckDetail(checkRun) {
+      const w = window.open('', '_blank', 'width=800,height=600');
+      const d = w.document;
+      const sCls = STATUS_CLASS[checkRun.status] || 'empty';
+      const sLabel = STATUS_LABEL[checkRun.status] || checkRun.status;
+      let missingHtml = '<div class="en">(none)</div>';
+      if (checkRun.missing_selectors) {
+        try {
+          const m = JSON.parse(checkRun.missing_selectors);
+          const li = (arr) => arr&&arr.length ? arr.map(s=>`<li>${esc(s)}</li>`).join('') : '';
+          let h = '';
+          if (li(m.CSS_Selectors)) h += `<p style="margin:6px 0 2px;color:var(--dim);font-size:11px;"><strong>CSS:</strong></p><ul class="ml">${li(m.CSS_Selectors)}</ul>`;
+          if (li(m.IDs_Selectors)) h += `<p style="margin:6px 0 2px;color:var(--dim);font-size:11px;"><strong>IDs:</strong></p><ul class="ml">${li(m.IDs_Selectors)}</ul>`;
+          if (li(m.JavaScript_Selectors)) h += `<p style="margin:6px 0 2px;color:var(--dim);font-size:11px;"><strong>JS:</strong></p><ul class="ml">${li(m.JavaScript_Selectors)}</ul>`;
+          if (h) missingHtml = h;
+        } catch {}
+      }
+      d.write(`<!DOCTYPE html><html><head><title>Check Detail</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--bg:#0e0f13;--bg-el:#161820;--border:#2a2d38;--text:#e8e6df;--muted:#9c9a91;--dim:#6b6a65;--accent:#e8a147;--moss:#7ba05b;--terra:#c55a3b;--slate:#7d93a8;--mist:#8d8b82}*{box-sizing:border-box}body{margin:0;padding:32px;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5}h1{font-family:'Fraunces',serif;font-weight:500;font-size:24px;margin:0 0 6px}h1 em{color:var(--accent);font-style:italic}.sec{background:var(--bg-el);border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:14px}.kv{display:grid;grid-template-columns:120px 1fr;gap:5px 14px;font-size:13px}.kv .k{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);padding-top:2px}.kv .v{color:var(--text)}code{font-family:'JetBrains Mono',monospace;font-size:12px;background:#0a0b0f;padding:1px 5px;border-radius:3px;border:1px solid var(--border)}.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;border:1px solid transparent}.pill::before{content:'';width:6px;height:6px;border-radius:50%}.pill.ok{color:var(--moss);background:rgba(123,160,91,0.1)}.pill.ok::before{background:var(--moss)}.pill.critical{color:var(--terra);background:rgba(197,90,59,0.1)}.pill.critical::before{background:var(--terra)}.pill.advisory{color:var(--slate);background:rgba(125,147,168,0.1)}.pill.advisory::before{background:var(--slate)}.pill.empty{color:var(--mist);background:rgba(141,139,130,0.1)}.pill.empty::before{background:var(--mist)}ul.ml{margin:0;padding:0;list-style:none}ul.ml li{font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 10px;background:#0a0b0f;border-left:2px solid var(--accent);margin-bottom:3px;border-radius:0 3px 3px 0}.en{color:var(--dim);font-style:italic;font-size:12px}pre.raw{background:#0a0b0f;border:1px solid var(--border);border-radius:4px;padding:12px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);max-height:300px}</style></head><body>
+<h1>Check Run <em>detail</em></h1>
+<div class="sec"><div class="kv">
+<div class="k">Time</div><div class="v"><code>${esc(checkRun.checked_at)}</code></div>
+<div class="k">Status</div><div class="v"><span class="pill ${sCls}">${sLabel}</span></div>
+<div class="k">Impact</div><div class="v">${esc(checkRun.impact||'—')}</div>
+<div class="k">Impl</div><div class="v"><code>${esc(checkRun.implementation||'unknown')}</code></div>
+<div class="k">Duration</div><div class="v">${checkRun.duration_ms?(checkRun.duration_ms/1000).toFixed(1)+'s':'—'}</div>
+<div class="k">Nav OK</div><div class="v">${checkRun.navigation_ok?'yes':'no'} (${checkRun.navigation_attempts||'?'} attempts)</div>
+<div class="k">Reason</div><div class="v">${esc(checkRun.reason||'—')}</div>
+</div></div>
+<h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:16px;margin:20px 0 10px;">Missing Selectors</h2>
+<div class="sec">${missingHtml}</div>
+<h2 style="font-family:'Fraunces',serif;font-weight:500;font-size:16px;margin:20px 0 10px;">Raw Data</h2>
+<pre class="raw">${esc(JSON.stringify(checkRun,null,2))}</pre>
+</body></html>`);
+      d.close();
+    }
+
+    function formatTime(iso) {
+      const d = new Date(iso), now = new Date();
+      if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      const y = new Date(now); y.setDate(y.getDate()-1);
+      if (d.toDateString() === y.toDateString()) return 'Yesterday ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+      return d.toLocaleDateString([], {month:'short',day:'numeric'}) + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    }
+
+    function timeSince(iso){
+      const ms=Date.now()-new Date(iso).getTime();
+      const m=Math.floor(ms/60000);if(m<60)return m+'m ago';
+      const h=Math.floor(m/60);if(h<24)return h+'h ago';
+      return Math.floor(h/24)+'d ago';
+    }
+
+    // ============ Init ============
+    checkAuth();
+  </script>
+</body>
+</html>
